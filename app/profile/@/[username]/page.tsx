@@ -2,6 +2,7 @@ import { createClient } from "@/lib/supabase/server"
 import { notFound, redirect } from "next/navigation"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Progress } from "@/components/ui/progress"
 import Link from "next/link"
@@ -130,8 +131,15 @@ export default async function PublicProfilePage({ params }: { params: { username
                   )}
                 </div>
 
-                {/* Redes Sociais */}
+                {viewedProfile.bio && <p className="font-mono text-sm text-muted-foreground">{viewedProfile.bio}</p>}
+
+                {/* Botão de Retrospectiva e Redes Sociais */}
                 <div className="flex flex-wrap gap-2">
+                  <Link href={`/dashboard/profile/${viewedProfile.id}`}>
+                    <Button variant="outline" size="sm" className="gap-2 font-mono text-xs">
+                      Retrospectiva
+                    </Button>
+                  </Link>
                   {viewedProfile.instagram_url && (
                     <a
                       href={viewedProfile.instagram_url}
@@ -163,8 +171,6 @@ export default async function PublicProfilePage({ params }: { params: { username
                     </a>
                   )}
                 </div>
-
-                {viewedProfile.bio && <p className="font-mono text-sm text-muted-foreground">{viewedProfile.bio}</p>}
 
                 <div className="flex gap-6 font-mono text-sm">
                   <div>
