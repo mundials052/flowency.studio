@@ -17,7 +17,7 @@ export default async function PublicProfilePage({ params }: { params: { username
   const {
     data: { user },
   } = await supabase.auth.getUser()
-  if (!user) redirect("/auth/login")
+  // Não redireciona se o usuário não estiver logado - permite acesso público aos perfis
 
   // Buscar o perfil pelo username
   const { data: viewedProfile } = await supabase
@@ -29,7 +29,7 @@ export default async function PublicProfilePage({ params }: { params: { username
   if (!viewedProfile) notFound()
 
   // Check if viewing own profile
-  const isOwnProfile = user.id === viewedProfile.id
+  const isOwnProfile = user?.id === viewedProfile.id
 
   // Fetch user stats
   const { data: stats } = await supabase.from("user_stats").select("*").eq("user_id", viewedProfile.id).single<UserStats>()
@@ -232,7 +232,7 @@ export default async function PublicProfilePage({ params }: { params: { username
 
               <div className="flex flex-col gap-2">
                 <div className="flex flex-col gap-2">
-                  {!isOwnProfile && <FollowButton currentUserId={user.id} targetUserId={viewedProfile.id} />}
+                  {user && !isOwnProfile && <FollowButton currentUserId={user.id} targetUserId={viewedProfile.id} />}
                   <ShareProfileButton profileId={viewedProfile.id} profileName={viewedProfile.full_name || "Usuário Flowency"} />
                 </div>
               </div>

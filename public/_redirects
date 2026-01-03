@@ -1,0 +1,7 @@
+# Arquivo de redirecionamentos do Netlify
+
+# Rota para perfis de usuário com @
+/profile/@* /index.html 200
+
+# Redirecionamentos gerais para rotas dinâmicas
+/* /index.html 200
