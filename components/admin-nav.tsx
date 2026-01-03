@@ -55,9 +55,8 @@ export function AdminNav() {
                 alt={siteName} 
                 className="h-8 w-8 object-contain"
               />
-            ) : (
-              <span className="text-2xl font-serif font-bold text-primary">{siteName}</span>
-            )}
+            ) : null}
+            <span className="text-2xl font-serif font-bold text-primary">{siteName}</span>
           </div>
 
           <div className="hidden items-center gap-1 md:flex">

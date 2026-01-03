@@ -127,26 +127,45 @@ export default async function PublicProfilePage({ params }: { params: { id: stri
                       {tierBadge.icon} {tierBadge.label}
                     </Badge>
                   </div>
+                  <p className="font-mono text-sm text-muted-foreground">@{viewedProfile.username || viewedProfile.email?.split('@')[0]}</p>
                   {viewedProfile.custom_location && (
                     <p className="font-mono text-sm text-muted-foreground mt-1 flex items-center gap-1">
                       <MapPin className="h-3 w-3" />
                       {viewedProfile.custom_location}
                     </p>
                   )}
-                  {viewedProfile.profile_link && (
+                </div>
+
+                {/* Redes Sociais */}
+                <div className="flex flex-wrap gap-2">
+                  {viewedProfile.instagram_url && (
                     <a
-                      href={viewedProfile.profile_link}
+                      href={viewedProfile.instagram_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 mt-2 font-mono text-sm text-primary hover:underline group"
+                      className="inline-flex items-center gap-1 font-mono text-sm text-primary hover:underline"
                     >
-                      <span className="text-2xl animate-pulse group-hover:scale-110 transition-transform">
-                        {viewedProfile.profile_link_icon || "🔗"}
-                      </span>
-                      <span className="flex items-center gap-1">
-                        Link Pessoal
-                        <ExternalLink className="size-3" />
-                      </span>
+                      <span className="text-lg">📸</span>
+                    </a>
+                  )}
+                  {viewedProfile.tiktok_url && (
+                    <a
+                      href={viewedProfile.tiktok_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 font-mono text-sm text-primary hover:underline"
+                    >
+                      <span className="text-lg">🎵</span>
+                    </a>
+                  )}
+                  {viewedProfile.other_social_url && (
+                    <a
+                      href={viewedProfile.other_social_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 font-mono text-sm text-primary hover:underline"
+                    >
+                      <span className="text-lg">{viewedProfile.other_social_icon_url ? <img src={viewedProfile.other_social_icon_url} className="w-4 h-4" alt="Outra rede social" /> : "🔗"}</span>
                     </a>
                   )}
                 </div>
@@ -212,8 +231,10 @@ export default async function PublicProfilePage({ params }: { params: { id: stri
               </div>
 
               <div className="flex flex-col gap-2">
-                {!isOwnProfile && <FollowButton currentUserId={user.id} targetUserId={params.id} />}
-                <ShareProfileButton profileId={params.id} profileName={viewedProfile.full_name || "Usuário Flowency"} />
+                <div className="flex flex-col gap-2">
+                  {!isOwnProfile && <FollowButton currentUserId={user.id} targetUserId={params.id} />}
+                  <ShareProfileButton profileId={params.id} profileName={viewedProfile.full_name || "Usuário Flowency"} />
+                </div>
               </div>
             </div>
           </CardHeader>

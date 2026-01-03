@@ -47,6 +47,18 @@ INSERT INTO public.site_settings (setting_key, setting_value, description)
 SELECT 'site_header', '', 'Imagem de cabeçalho do site'
 WHERE NOT EXISTS (SELECT 1 FROM public.site_settings WHERE setting_key = 'site_header');
 
+INSERT INTO public.site_settings (setting_key, setting_value, description)
+SELECT 'instagram_icon_url', '', 'URL do ícone do Instagram para perfis'
+WHERE NOT EXISTS (SELECT 1 FROM public.site_settings WHERE setting_key = 'instagram_icon_url');
+
+INSERT INTO public.site_settings (setting_key, setting_value, description)
+SELECT 'tiktok_icon_url', '', 'URL do ícone do TikTok para perfis'
+WHERE NOT EXISTS (SELECT 1 FROM public.site_settings WHERE setting_key = 'tiktok_icon_url');
+
+INSERT INTO public.site_settings (setting_key, setting_value, description)
+SELECT 'default_social_icon_url', '', 'URL do ícone padrão para outras redes sociais'
+WHERE NOT EXISTS (SELECT 1 FROM public.site_settings WHERE setting_key = 'default_social_icon_url');
+
 -- Criar função para atualizar timestamps se não existir
 CREATE OR REPLACE FUNCTION update_updated_at_column()
 RETURNS TRIGGER AS $function$

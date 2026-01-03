@@ -43,9 +43,8 @@ export function Navigation() {
               alt={siteName} 
               className="h-8 w-8 object-contain"
             />
-          ) : (
-            <span className="text-2xl font-serif font-bold text-primary">{siteName}</span>
-          )}
+          ) : null}
+          <span className="text-2xl font-serif font-bold text-primary">{siteName}</span>
         </Link>
 
         <div className="flex items-center gap-4">

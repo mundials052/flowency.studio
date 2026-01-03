@@ -22,6 +22,10 @@ export function SiteSettingsForm({ initialSettings }: { initialSettings: SiteSet
     initialSettings.forEach(setting => {
       settingsMap[setting.setting_key] = setting.setting_value || ''
     })
+    // Adiciona valores padrão para as novas configurações se não existirem
+    if (!settingsMap['instagram_icon_url']) settingsMap['instagram_icon_url'] = ''
+    if (!settingsMap['tiktok_icon_url']) settingsMap['tiktok_icon_url'] = ''
+    if (!settingsMap['default_social_icon_url']) settingsMap['default_social_icon_url'] = ''
     return settingsMap
   })
   const [isSaving, setIsSaving] = useState(false)
@@ -282,14 +286,61 @@ export function SiteSettingsForm({ initialSettings }: { initialSettings: SiteSet
             />
           </div>
           
-          <Button 
-            onClick={saveSettings} 
-            className="gap-2 font-mono mt-4" 
-            disabled={isSaving}
-          >
-            <Save className="size-4" />
-            {isSaving ? 'Salvando...' : 'Salvar Configurações'}
-          </Button>
+          <div className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="instagram-icon-url" className="font-mono">Ícone do Instagram</Label>
+              <Input 
+                id="instagram-icon-url" 
+                type="url" 
+                value={settings.instagram_icon_url || ''}
+                onChange={(e) => handleSettingChange('instagram_icon_url', e.target.value)}
+                placeholder="https://exemplo.com/instagram-icon.png" 
+                className="font-mono"
+              />
+              <p className="text-xs text-muted-foreground font-mono">
+                URL do ícone para o Instagram nos perfis de usuário
+              </p>
+            </div>
+            
+            <div className="space-y-2">
+              <Label htmlFor="tiktok-icon-url" className="font-mono">Ícone do TikTok</Label>
+              <Input 
+                id="tiktok-icon-url" 
+                type="url" 
+                value={settings.tiktok_icon_url || ''}
+                onChange={(e) => handleSettingChange('tiktok_icon_url', e.target.value)}
+                placeholder="https://exemplo.com/tiktok-icon.png" 
+                className="font-mono"
+              />
+              <p className="text-xs text-muted-foreground font-mono">
+                URL do ícone para o TikTok nos perfis de usuário
+              </p>
+            </div>
+            
+            <div className="space-y-2">
+              <Label htmlFor="default-social-icon-url" className="font-mono">Ícone Padrão para Redes Sociais</Label>
+              <Input 
+                id="default-social-icon-url" 
+                type="url" 
+                value={settings.default_social_icon_url || ''}
+                onChange={(e) => handleSettingChange('default_social_icon_url', e.target.value)}
+                placeholder="https://exemplo.com/default-social-icon.png" 
+                className="font-mono"
+              />
+              <p className="text-xs text-muted-foreground font-mono">
+                URL do ícone padrão para outras redes sociais nos perfis de usuário
+              </p>
+            </div>
+            
+            <Button 
+              onClick={saveSettings} 
+              className="gap-2 font-mono mt-4" 
+              disabled={isSaving}
+            >
+              <Save className="size-4" />
+              {isSaving ? 'Salvando...' : 'Salvar Configurações'}
+            </Button>
+          </div>
         </CardContent>
       </Card>
     </div>

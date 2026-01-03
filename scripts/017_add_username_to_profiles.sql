@@ -4,16 +4,24 @@
 DO $$
 BEGIN
   IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name = 'profiles' AND column_name = 'username') THEN
-    ALTER TABLE public.profiles ADD COLUMN username TEXT UNIQUE;
+    ALTER TABLE public.profiles ADD COLUMN username TEXT;
   END IF;
 END $$;
 
--- Adiciona restrição de unicidade e não nulo se ainda não existir
+-- Atualiza valores nulos com um valor único baseado no ID antes de aplicar restrições
+UPDATE public.profiles SET username = id::text WHERE username IS NULL OR username = '';
+
+-- Remove duplicatas mantendo apenas o registro com menor ID para cada username
+DELETE FROM public.profiles p1
+USING public.profiles p2
+WHERE p1.username = p2.username AND p1.id > p2.id;
+
+-- Agora aplica a restrição UNIQUE
 DO $$
 BEGIN
-  -- Adiciona restrição para evitar usernames nulos
-  IF NOT EXISTS (SELECT 1 FROM information_schema.table_constraints WHERE constraint_name = 'profiles_username_not_null') THEN
-    ALTER TABLE public.profiles ALTER COLUMN username SET NOT NULL;
+  -- Adiciona restrição UNIQUE se não existir
+  IF NOT EXISTS (SELECT 1 FROM information_schema.table_constraints WHERE constraint_name = 'profiles_username_unique') THEN
+    ALTER TABLE public.profiles ADD CONSTRAINT profiles_username_unique UNIQUE (username);
   END IF;
   
   -- Adiciona uma função e trigger para validar o username

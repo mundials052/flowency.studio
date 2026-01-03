@@ -29,6 +29,10 @@ export default function EditProfilePage() {
   const [preferredPlatforms, setPreferredPlatforms] = useState<string[]>([])
   const [platforms, setPlatforms] = useState<any[]>([])
   const [username, setUsername] = useState("")
+  const [instagramUrl, setInstagramUrl] = useState("")
+  const [tiktokUrl, setTiktokUrl] = useState("")
+  const [otherSocialUrl, setOtherSocialUrl] = useState("")
+  const [otherSocialIconUrl, setOtherSocialIconUrl] = useState("")
 
   useEffect(() => {
     loadProfile()
@@ -63,6 +67,10 @@ export default function EditProfilePage() {
       setTextSelectionColor(profile.text_selection_color || "#7fd9cb")
       setPreferredPlatforms(profile.preferred_platforms || [])
       setUsername(profile.username || "")
+      setInstagramUrl(profile.instagram_url || "")
+      setTiktokUrl(profile.tiktok_url || "")
+      setOtherSocialUrl(profile.other_social_url || "")
+      setOtherSocialIconUrl(profile.other_social_icon_url || "")
     }
     setLoading(false)
   }
@@ -88,6 +96,10 @@ export default function EditProfilePage() {
         text_selection_color: textSelectionColor,
         preferred_platforms: preferredPlatforms,
         username: username,
+        instagram_url: instagramUrl,
+        tiktok_url: tiktokUrl,
+        other_social_url: otherSocialUrl,
+        other_social_icon_url: otherSocialIconUrl,
         updated_at: new Date().toISOString(),
       })
       .eq("id", user.id)
@@ -279,6 +291,51 @@ export default function EditProfilePage() {
               />
               <p className="mt-1 font-mono text-xs text-muted-foreground">
                 Nome único (máx. 20 caracteres, sem espaços)
+              </p>
+            </div>
+
+            <div>
+              <Label className="font-mono text-sm">Instagram</Label>
+              <Input
+                type="url"
+                placeholder="https://instagram.com/seu_perfil"
+                value={instagramUrl}
+                onChange={(e) => setInstagramUrl(e.target.value)}
+                className="font-mono text-sm mt-1"
+              />
+            </div>
+
+            <div>
+              <Label className="font-mono text-sm">TikTok</Label>
+              <Input
+                type="url"
+                placeholder="https://tiktok.com/@seu_perfil"
+                value={tiktokUrl}
+                onChange={(e) => setTiktokUrl(e.target.value)}
+                className="font-mono text-sm mt-1"
+              />
+            </div>
+
+            <div>
+              <Label className="font-mono text-sm">Outra Rede Social</Label>
+              <div className="grid grid-cols-2 gap-2 mt-1">
+                <Input
+                  type="url"
+                  placeholder="URL da rede social"
+                  value={otherSocialUrl}
+                  onChange={(e) => setOtherSocialUrl(e.target.value)}
+                  className="font-mono text-sm"
+                />
+                <Input
+                  type="url"
+                  placeholder="URL do ícone"
+                  value={otherSocialIconUrl}
+                  onChange={(e) => setOtherSocialIconUrl(e.target.value)}
+                  className="font-mono text-sm"
+                />
+              </div>
+              <p className="mt-1 font-mono text-xs text-muted-foreground">
+                Adicione uma outra rede social com seu ícone personalizado
               </p>
             </div>
 

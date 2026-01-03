@@ -81,9 +81,8 @@ export function DashboardNav({ profile }: DashboardNavProps) {
                 alt={siteName} 
                 className="h-8 w-8 object-contain"
               />
-            ) : (
-              <span className="text-2xl font-serif font-bold text-primary">{siteName}</span>
-            )}
+            ) : null}
+            <span className="text-2xl font-serif font-bold text-primary">{siteName}</span>
           </Link>
 
           <div className="hidden items-center gap-1 md:flex">
