@@ -48,7 +48,7 @@ export default async function PublicProfilePage({ params }: { params: { id: stri
 
   // Fetch favorite content
   const { data: favorites } = await supabase
-    .from("user_favorites")
+    .from("favorites")
     .select("*, content:content_id(*)")
     .eq("user_id", params.id)
     .limit(6)

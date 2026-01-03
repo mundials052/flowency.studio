@@ -17,7 +17,7 @@ export function ShareProfileButton({ profileId, profileName }: { profileId: stri
   return (
     <Button onClick={shareProfile} variant="outline" className="font-mono text-sm w-full bg-transparent">
       {copied ? <Check className="mr-2 h-4 w-4" /> : <Share2 className="mr-2 h-4 w-4" />}
-      {copied ? "Link copiado!" : "Compartilhar"}
+      {copied ? "Link copiado!" : "Compartilhar Perfil"}
     </Button>
   )
 }

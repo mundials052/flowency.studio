@@ -135,7 +135,7 @@ END $$;
 
 -- Função para atualizar contador de comentários
 CREATE OR REPLACE FUNCTION update_post_comments_count()
-RETURNS TRIGGER AS $$
+RETURNS TRIGGER AS $function$
 BEGIN
   IF TG_OP = 'INSERT' THEN
     UPDATE public.user_posts SET comments_count = comments_count + 1 WHERE id = NEW.post_id;
@@ -144,7 +144,7 @@ BEGIN
   END IF;
   RETURN NULL;
 END;
-$$ LANGUAGE plpgsql SECURITY DEFINER;
+$function$ LANGUAGE plpgsql SECURITY DEFINER;
 
 -- Criar trigger para atualizar contadores de comentários se não existir
 DO $$
