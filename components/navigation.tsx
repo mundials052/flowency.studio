@@ -1,0 +1,41 @@
+"use client"
+
+import { Button } from "@/components/ui/button"
+import { ThemeToggle } from "@/components/theme-toggle"
+import Link from "next/link"
+import { usePathname } from "next/navigation"
+import { SITE_CONFIG } from "@/lib/constants"
+
+export function Navigation() {
+  const pathname = usePathname()
+  const isHome = pathname === "/"
+
+  return (
+    <nav className="sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <div className="container mx-auto flex h-16 items-center justify-between px-4">
+        <Link href="/" className="flex items-center gap-2">
+          <span className="text-2xl font-serif font-bold text-primary">{SITE_CONFIG.name}</span>
+        </Link>
+
+        <div className="flex items-center gap-4">
+          {isHome && (
+            <Link href="#pricing">
+              <Button variant="ghost" className="font-mono text-sm">
+                Preços
+              </Button>
+            </Link>
+          )}
+          <ThemeToggle />
+          <Link href="/auth/login">
+            <Button variant="ghost" className="font-mono text-sm">
+              Entrar
+            </Button>
+          </Link>
+          <Link href="/auth/signup">
+            <Button className="font-mono text-sm">Começar Grátis</Button>
+          </Link>
+        </div>
+      </div>
+    </nav>
+  )
+}
