@@ -23,7 +23,7 @@ export default async function ExplorePage() {
     .select(
       `
       *,
-      profile:user_id(id, full_name, email, avatar_url, subscription_tier),
+      profile:user_id(id, username, full_name, email, avatar_url, subscription_tier),
       likes:post_likes(count),
       comments:post_comments(count)
     `,
@@ -34,7 +34,7 @@ export default async function ExplorePage() {
   // Get suggested users
   const { data: suggestedUsers } = await supabase
     .from("profiles")
-    .select("id, full_name, email, avatar_url, bio, followers_count, subscription_tier")
+    .select("id, username, full_name, email, avatar_url, bio, followers_count, subscription_tier")
     .neq("id", user.id)
     .limit(5)
 
@@ -58,7 +58,7 @@ export default async function ExplorePage() {
               <Card key={post.id}>
                 <CardHeader>
                   <div className="flex items-center justify-between">
-                    <Link href={`/dashboard/profile/${profile.id}`} className="flex items-center gap-3">
+                    <Link href={profile.username ? `/profile/@${profile.username}` : `/dashboard/profile/${profile.id}`} className="flex items-center gap-3">
                       <Avatar>
                         {profile.avatar_url && <AvatarImage src={profile.avatar_url || "/placeholder.svg"} />}
                         <AvatarFallback className="font-mono text-sm">{initials}</AvatarFallback>
@@ -129,14 +129,14 @@ export default async function ExplorePage() {
 
               return (
                 <div key={suggestedUser.id} className="flex items-center gap-3">
-                  <Link href={`/dashboard/profile/${suggestedUser.id}`}>
+                  <Link href={suggestedUser.username ? `/profile/@${suggestedUser.username}` : `/dashboard/profile/${suggestedUser.id}`}>
                     <Avatar className="size-12">
                       {suggestedUser.avatar_url && <AvatarImage src={suggestedUser.avatar_url || "/placeholder.svg"} />}
                       <AvatarFallback className="font-mono text-sm">{initials}</AvatarFallback>
                     </Avatar>
                   </Link>
                   <div className="flex-1 min-w-0">
-                    <Link href={`/dashboard/profile/${suggestedUser.id}`}>
+                    <Link href={suggestedUser.username ? `/profile/@${suggestedUser.username}` : `/dashboard/profile/${suggestedUser.id}`}>
                       <p className="font-serif text-sm font-semibold truncate hover:underline">
                         {suggestedUser.full_name || "Usuário"}
                       </p>

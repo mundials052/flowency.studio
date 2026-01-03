@@ -28,6 +28,7 @@ export default function EditProfilePage() {
   const [textSelectionColor, setTextSelectionColor] = useState("#7fd9cb")
   const [preferredPlatforms, setPreferredPlatforms] = useState<string[]>([])
   const [platforms, setPlatforms] = useState<any[]>([])
+  const [username, setUsername] = useState("")
 
   useEffect(() => {
     loadProfile()
@@ -61,6 +62,7 @@ export default function EditProfilePage() {
       setCustomLocation(profile.custom_location || "")
       setTextSelectionColor(profile.text_selection_color || "#7fd9cb")
       setPreferredPlatforms(profile.preferred_platforms || [])
+      setUsername(profile.username || "")
     }
     setLoading(false)
   }
@@ -85,6 +87,7 @@ export default function EditProfilePage() {
         custom_location: customLocation,
         text_selection_color: textSelectionColor,
         preferred_platforms: preferredPlatforms,
+        username: username,
         updated_at: new Date().toISOString(),
       })
       .eq("id", user.id)
@@ -255,6 +258,27 @@ export default function EditProfilePage() {
               </div>
               <p className="mt-1 font-mono text-xs text-muted-foreground">
                 Cor que aparece quando você seleciona texto no seu perfil
+              </p>
+            </div>
+
+            <div>
+              <Label className="font-mono text-sm">Nome de Usuário</Label>
+              <Input
+                type="text"
+                placeholder="Seu nome de usuário único"
+                value={username}
+                onChange={(e) => {
+                  const value = e.target.value;
+                  // Validação em tempo real
+                  if (value.length <= 20 && !value.includes(' ')) {
+                    setUsername(value);
+                  }
+                }}
+                className="font-mono text-sm mt-1"
+                maxLength={20}
+              />
+              <p className="mt-1 font-mono text-xs text-muted-foreground">
+                Nome único (máx. 20 caracteres, sem espaços)
               </p>
             </div>
 

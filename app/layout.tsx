@@ -2,6 +2,7 @@ import type React from "react"
 import type { Metadata } from "next"
 import { EB_Garamond, Space_Mono } from "next/font/google"
 import { ThemeProvider } from "@/components/theme-provider"
+import { DynamicFavicon } from "@/components/dynamic-favicon"
 import "./globals.css"
 
 const ebGaramond = EB_Garamond({ subsets: ["latin"] })
@@ -39,6 +40,7 @@ export default function RootLayout({
     <html lang="pt-BR" suppressHydrationWarning>
       <body className={`font-sans antialiased`}>
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
+          <DynamicFavicon />
           {children}
         </ThemeProvider>
       </body>

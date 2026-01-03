@@ -10,15 +10,33 @@ interface FollowButtonProps {
   targetUserId: string
 }
 
+interface Profile {
+  username: string | null
+}
+
 export function FollowButton({ currentUserId, targetUserId }: FollowButtonProps) {
   const [isFollowing, setIsFollowing] = useState(false)
   const [loading, setLoading] = useState(true)
   const [actionLoading, setActionLoading] = useState(false)
+  const [targetUsername, setTargetUsername] = useState<string | null>(null)
   const supabase = createClient()
 
   useEffect(() => {
     checkFollowStatus()
+    fetchTargetUsername()
   }, [])
+
+  async function fetchTargetUsername() {
+    const { data } = await supabase
+      .from("profiles")
+      .select("username")
+      .eq("id", targetUserId)
+      .single<Profile>()
+    
+    if (data?.username) {
+      setTargetUsername(data.username)
+    }
+  }
 
   async function checkFollowStatus() {
     const { data } = await supabase

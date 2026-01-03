@@ -76,6 +76,9 @@ export default async function PublicProfilePage({ params }: { params: { id: stri
   }
 
   const getTierBadge = (tier: string) => {
+    if (roleBadge && (roleBadge.label === "Admin" || roleBadge.label === "Head Admin")) {
+      return { label: "Staff", color: "bg-green-500", icon: "🛡️" }
+    }
     if (tier === "master") return { label: "Master", color: "bg-purple-500", icon: "💎" }
     if (tier === "accentia") return { label: "Accentia", color: "bg-blue-500", icon: "⭐" }
     return { label: "Basic", color: "bg-gray-500", icon: "🌱" }
@@ -195,13 +198,13 @@ export default async function PublicProfilePage({ params }: { params: { id: stri
                   </div>
                 </div>
 
-                <div className="space-y-1">
+                <div className="space-y-1 max-w-xs">
                   <div className="flex items-center justify-between">
                     <span className="font-mono text-xs text-muted-foreground">
                       {(viewedProfile.xp || 0).toLocaleString()} XP
                     </span>
                     <span className="font-mono text-xs text-muted-foreground">
-                      {levelInfo.xpNeeded.toLocaleString()} XP para próximo nível
+                      {levelInfo.xpNeeded.toLocaleString()} XP
                     </span>
                   </div>
                   <Progress value={levelInfo.progress} className="h-2" />
