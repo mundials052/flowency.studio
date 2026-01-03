@@ -23,10 +23,11 @@
 3. Generate your webhook signing secret:
    - Go to the Stripe Dashboard > Developers > Webhooks
    - Click "Add endpoint"
-   - Set the URL to: `https://flowency.studio.app/api/webhooks/stripe`
+   - Set the URL to: `https://flowencystudio.netlify.app/api/webhooks/stripe`
    - Select events to listen to: `checkout.session.completed`, `customer.subscription.updated`, `customer.subscription.deleted`
    - Click "Add endpoint" and copy the "Signing secret" for the environment variable
    - The webhook secret starts with "whsec_"
+   - Note: Update this URL when you migrate to your custom domain
 
 ### 3. Environment Variables
 Set these environment variables in your Netlify deployment:
@@ -36,7 +37,7 @@ Set these environment variables in your Netlify deployment:
 NEXT_PUBLIC_SUPABASE_URL=https://lghalntjybdchlfuaxjp.supabase.co
 NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxnaGFsbnRqeWJkY2hsZnVheGpwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjczNzc3MzgsImV4cCI6MjA4Mjk1MzczOH0.yM6UjF3qRkUeSTbnW3jm5XzCGtuy6qFsAvNFj-A8rGA
 SUPABASE_SERVICE_ROLE_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxnaGFsbnRqeWJkY2hsZnVheGpwIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc2NzM3NzczOCwiZXhwIjoyMDgyOTUzNzM4fQ.Q8GYEbuwaXWi3MNezNcErfiol2Hx-DYs_m5OcPvodOQ
-NEXT_PUBLIC_SITE_URL=https://flowency.studio.app
+NEXT_PUBLIC_SITE_URL=https://flowencystudio.netlify.app
 STRIPE_SECRET_KEY=sk_test_51SlCW5IVapWaxJCPT6YXS9RcK22bwRSshL528sGYMeTiuPK9ZHqrVamqFpEcctip1J7MXLQVRYQvspqL1adLvuMK00LHb9RP6z
 STRIPE_WEBHOOK_SECRET=whsec_ShJd4oKmpKXsfjGUHQnApt75PQ04QzDO
 NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=pk_test_51SlCW5IVapWaxJCPVpcagxbuY2lrMbJf4vMOn4ai5QNtlEeUJQb9t2o8vcADwiYgvSxvjUdhEwUSEuJqjouEQQKr00P33PyfRG
@@ -44,7 +45,7 @@ NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=pk_test_51SlCW5IVapWaxJCPVpcagxbuY2lrMbJf4vMO
 
 #### Optional Variables:
 ```
-NEXT_PUBLIC_DEV_SUPABASE_REDIRECT_URL=https://flowency.studio.app/auth/callback
+NEXT_PUBLIC_DEV_SUPABASE_REDIRECT_URL=https://flowencystudio.netlify.app/auth/callback
 ```
 
 ## Deployment Process
@@ -70,13 +71,13 @@ NEXT_PUBLIC_DEV_SUPABASE_REDIRECT_URL=https://flowency.studio.app/auth/callback
 
 ### 1. Configure Custom Domain
 1. In Netlify dashboard, go to "Domain settings"
-2. Add your domain `flowency.studio.app` (or your custom domain)
+2. Add your domain `flowencystudio.netlify.app` (temporary) or your custom domain
 3. Update DNS settings as instructed
 
 ### 2. Supabase Configuration
 1. In your Supabase dashboard, go to "Authentication" > "URL Configuration"
-2. Set "Site URL" to your deployed URL (e.g., `https://flowency.studio.app`)
-3. Add redirect URLs for auth: `https://flowency.studio.app/auth/callback`
+2. Set "Site URL" to your deployed URL (e.g., `https://flowencystudio.netlify.app`)
+3. Add redirect URLs for auth: `https://flowencystudio.netlify.app/auth/callback`
 
 ### 3. Database Seeding
 After the first deployment, you may need to seed your database with initial content:
