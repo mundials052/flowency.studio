@@ -131,8 +131,6 @@ export default async function PublicProfilePage({ params }: { params: { username
                   )}
                 </div>
 
-                {viewedProfile.bio && <p className="font-mono text-sm text-muted-foreground">{viewedProfile.bio}</p>}
-
                 {/* Botão de Retrospectiva e Redes Sociais */}
                 <div className="flex flex-wrap gap-2">
                   <Link href={`/dashboard/profile/${viewedProfile.id}`}>
@@ -171,6 +169,8 @@ export default async function PublicProfilePage({ params }: { params: { username
                     </a>
                   )}
                 </div>
+
+                {viewedProfile.bio && <p className="font-mono text-sm text-muted-foreground">{viewedProfile.bio}</p>}
 
                 <div className="flex gap-6 font-mono text-sm">
                   <div>

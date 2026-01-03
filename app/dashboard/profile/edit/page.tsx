@@ -215,29 +215,7 @@ export default function EditProfilePage() {
               <p className="mt-1 font-mono text-xs text-muted-foreground">Imagem que aparece no topo do seu perfil</p>
             </div>
 
-            <div>
-              <Label className="font-mono text-sm">Link Pessoal</Label>
-              <div className="flex gap-2 mt-1">
-                <Input
-                  type="text"
-                  placeholder="Emoji/Ícone (ex: 🌐, 💼, 🎵)"
-                  value={profileLinkIcon}
-                  onChange={(e) => setProfileLinkIcon(e.target.value)}
-                  className="font-mono text-sm w-24"
-                  maxLength={2}
-                />
-                <Input
-                  type="url"
-                  placeholder="https://seu-site.com"
-                  value={profileLink}
-                  onChange={(e) => setProfileLink(e.target.value)}
-                  className="font-mono text-sm flex-1"
-                />
-              </div>
-              <p className="mt-1 font-mono text-xs text-muted-foreground">
-                Adicione um link personalizado com um ícone brilhante
-              </p>
-            </div>
+
 
             <div>
               <Label className="font-mono text-sm">Localização</Label>
