@@ -221,7 +221,7 @@ export default async function LeaderboardPage() {
                     </div>
                   </div>
                 )
-              })}
+              }) : null}
             </div>
           </CardContent>
         </Card>
