@@ -4,6 +4,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Progress } from "@/components/ui/progress"
+import { Button } from "@/components/ui/button"
 import Link from "next/link"
 import type { Profile, UserStats } from "@/lib/types"
 import { MapPin, Award, TrendingUp, Flame, ExternalLink } from "lucide-react"
