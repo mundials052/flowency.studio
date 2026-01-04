@@ -92,7 +92,7 @@ export default async function ProfilePage() {
                         Editar
                       </Button>
                     </Link>
-                    <ShareProfileButton userId={user.id} userName={profile.full_name || "Usuário"} />
+                    <ShareProfileButton profileId={user.id} profileName={profile.full_name || "Usuário"} />
                   </div>
                   <RetrospectiveButton profile={profile} stats={stats} badges={userBadges?.length || 0} />
                 </div>
