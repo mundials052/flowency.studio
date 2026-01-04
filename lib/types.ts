@@ -13,6 +13,11 @@ export interface Profile {
   subscription_status: "active" | "inactive" | "canceled" | "past_due"
   stripe_customer_id: string | null
   stripe_subscription_id: string | null
+  preferred_platforms: string[] | null
+  instagram_url: string | null
+  tiktok_url: string | null
+  other_social_url: string | null
+  other_social_icon_url: string | null
   created_at: string
   updated_at: string
 }
