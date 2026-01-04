@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Progress } from "@/components/ui/progress"
 import Link from "next/link"
-import type { Profile, UserStats } from "@/lib/types"
+import type { Profile, UserStats, Platform } from "@/lib/types"
 import { MapPin, Award, TrendingUp, Flame, ExternalLink } from "lucide-react"
 import { ShareProfileButton } from "@/components/share-profile-button"
 import { FollowButton } from "@/components/follow-button"
@@ -50,7 +50,7 @@ export default async function PublicProfilePage({ params }: { params: { username
 
   // Fetch platforms
   const { data: platforms } = await supabase.from("platforms").select("*")
-  const userPlatforms = viewedProfile?.preferred_platforms
+  const userPlatforms: Platform[] = viewedProfile?.preferred_platforms
     ? platforms?.filter((p) => viewedProfile.preferred_platforms?.includes(p.id))
     : []
 
@@ -70,6 +70,8 @@ export default async function PublicProfilePage({ params }: { params: { username
     return null
   }
 
+  const roleBadge = getRoleBadge(viewedProfile.role)
+  
   const getTierBadge = (tier: string) => {
     if (roleBadge && (roleBadge.label === "Admin" || roleBadge.label === "Head Admin")) {
       return { label: "Staff", color: "bg-green-500", icon: "🛡️" }
@@ -79,7 +81,6 @@ export default async function PublicProfilePage({ params }: { params: { username
     return { label: "Basic", color: "bg-gray-500", icon: "🌱" }
   }
 
-  const roleBadge = getRoleBadge(viewedProfile.role)
   const tierBadge = getTierBadge(viewedProfile.subscription_tier)
 
   return (
@@ -187,7 +188,7 @@ export default async function PublicProfilePage({ params }: { params: { username
                   <div>
                     <p className="font-mono text-xs text-muted-foreground mb-2">Plataformas Preferidas:</p>
                     <div className="flex flex-wrap gap-2">
-                      {userPlatforms.map((platform: any) => (
+                      {userPlatforms.map((platform) => (
                         <Badge key={platform.id} variant="outline" className="font-mono text-xs">
                           {platform.name}
                         </Badge>
