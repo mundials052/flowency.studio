@@ -21,7 +21,8 @@ export default async function LeaderboardPage() {
   const { data: leaderboard, error } = await supabase.from("leaderboard").select("*").limit(100)
 
   // Find current user's rank
-  const userRank = leaderboard?.findIndex((entry) => entry.id === user.id) + 1 || null
+  const userIndex = leaderboard ? leaderboard.findIndex((entry) => entry.id === user.id) : -1
+  const userRank = userIndex !== -1 ? userIndex + 1 : null
 
   const getMedalIcon = (rank: number) => {
     if (rank === 1) return <Crown className="size-5 text-yellow-500" />
@@ -62,7 +63,7 @@ export default async function LeaderboardPage() {
                 </div>
                 <div className="text-right">
                   <p className="font-serif text-2xl font-bold text-primary">#{userRank}</p>
-                  <p className="font-mono text-xs text-muted-foreground">de {leaderboard?.length || 0}</p>
+                  <p className="font-mono text-xs text-muted-foreground">de {leaderboard ? leaderboard.length : 0}</p>
                 </div>
               </div>
             </CardContent>
@@ -172,7 +173,7 @@ export default async function LeaderboardPage() {
           </CardHeader>
           <CardContent>
             <div className="space-y-2">
-              {leaderboard?.slice(3).map((entry) => {
+              {leaderboard ? leaderboard.slice(3).map((entry) => {
                 const isCurrentUser = entry.id === user.id
                 return (
                   <div
