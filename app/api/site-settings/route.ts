@@ -15,7 +15,7 @@ export async function GET() {
     }
 
     const settingsMap: Record<string, string> = {}
-    siteSettings?.forEach((setting) => {
+    siteSettings?.forEach((setting: any) => {
       if (setting.setting_value) {
         settingsMap[setting.setting_key] = setting.setting_value
       }

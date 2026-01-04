@@ -66,7 +66,7 @@ export default async function UpgradePage() {
                 </CardHeader>
                 <CardContent>
                   <ul className="space-y-2">
-                    {plan.features.map((feature, i) => (
+                    {plan.features.map((feature, i: number) => (
                       <li key={i} className="flex items-start gap-2">
                         <Check className="mt-0.5 size-4 shrink-0 text-primary" />
                         <span className="font-mono text-sm leading-relaxed">{feature}</span>

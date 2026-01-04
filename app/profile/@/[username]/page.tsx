@@ -188,7 +188,7 @@ export default async function PublicProfilePage({ params }: { params: { username
                   <div>
                     <p className="font-mono text-xs text-muted-foreground mb-2">Plataformas Preferidas:</p>
                     <div className="flex flex-wrap gap-2">
-                      {userPlatforms.map((platform) => (
+                      {userPlatforms.map((platform: Platform) => (
                         <Badge key={platform.id} variant="outline" className="font-mono text-xs">
                           {platform.name}
                         </Badge>
@@ -287,7 +287,7 @@ export default async function PublicProfilePage({ params }: { params: { username
             </CardHeader>
             <CardContent>
               <div className="grid grid-cols-4 gap-3">
-                {userBadges?.slice(0, 8).map((ub) => (
+                {userBadges?.slice(0, 8).map((ub: UserBadge) => (
                   <div key={ub.id} className="flex flex-col items-center gap-1" title={ub.badge?.name}>
                     <div className="h-12 w-12 rounded-full bg-accent/20 flex items-center justify-center text-2xl">
                       {ub.badge?.icon_url || "🏆"}
@@ -314,7 +314,7 @@ export default async function PublicProfilePage({ params }: { params: { username
               </CardHeader>
               <CardContent>
                 <div className="grid gap-3 md:grid-cols-3">
-                  {favorites.map((fav) => (
+                  {favorites.map((fav: Favorite) => (
                     <Link key={fav.id} href={`/dashboard/content/${fav.content_id}`}>
                       <Card className="hover:border-primary transition-colors cursor-pointer">
                         <CardHeader className="p-4">

@@ -103,7 +103,7 @@ export default function HomePage() {
               "🇪🇸 Castilian",
               "🇲🇽 Mexican",
               "🇫🇷 Parisian",
-            ].map((accent) => (
+            ].map((accent: string) => (
               <Card key={accent} className="text-center">
                 <CardContent className="p-4">
                   <p className="font-mono text-sm">{accent}</p>
@@ -125,7 +125,7 @@ export default function HomePage() {
           </div>
 
           <div className="mx-auto mt-16 grid max-w-6xl gap-8 md:grid-cols-4">
-            {SUBSCRIPTION_PLANS.map((plan) => (
+            {SUBSCRIPTION_PLANS.map((plan: any) => (
               <Card key={plan.id} className={plan.recommended ? "border-2 border-primary shadow-lg" : ""}>
                 <CardHeader>
                   {plan.recommended && <Badge className="mb-2 w-fit font-mono text-xs">Mais Popular</Badge>}
@@ -142,7 +142,7 @@ export default function HomePage() {
                 </CardHeader>
                 <CardContent>
                   <ul className="space-y-2">
-                    {plan.features.map((feature, i) => (
+                    {plan.features.map((feature, i: number) => (
                       <li key={i} className="flex items-start gap-2">
                         <Check className="mt-0.5 size-4 shrink-0 text-primary" />
                         <span className="font-mono text-sm leading-relaxed">{feature}</span>

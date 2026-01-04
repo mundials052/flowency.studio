@@ -60,7 +60,7 @@ export function AdminNav() {
           </div>
 
           <div className="hidden items-center gap-1 md:flex">
-            {navItems.map((item) => {
+            {navItems.map((item: typeof navItems[0]) => {
               const Icon = item.icon
               const isActive = pathname === item.href
               return (

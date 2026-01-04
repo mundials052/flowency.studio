@@ -28,7 +28,7 @@ export function RetrospectiveButton({ profile, stats, badges }: RetrospectiveBut
   const initials =
     profile.full_name
       ?.split(" ")
-      .map((n) => n[0])
+      .map((n: string) => n[0])
       .join("")
       .toUpperCase() || "?"
 
@@ -83,7 +83,14 @@ export function RetrospectiveButton({ profile, stats, badges }: RetrospectiveBut
           ? generateRetrospective("monthly")
           : generateRetrospective("annual")
 
-    const text = `Minha retrospectiva ${data.periodLabel} no Flowency Studio!\n\n📚 ${data.periodData.content} conteúdos\n✨ ${data.periodData.xp.toLocaleString()} XP\n🔥 ${data.periodData.streak} dias seguidos\n⏱️ ${Math.floor(data.periodData.time / 60)}h estudando\n\n#FlowencyStudio #AprendizadoDeIdiomas`
+    const text = `Minha retrospectiva ${data.periodLabel} no Flowency Studio!
+
+📚 ${data.periodData.content} conteúdos
+✨ ${data.periodData.xp.toLocaleString()} XP
+🔥 ${data.periodData.streak} dias seguidos
+⏱️ ${Math.floor(data.periodData.time / 60)}h estudando
+
+#FlowencyStudio #AprendizadoDeIdiomas`
 
     if (navigator.share) {
       navigator.share({
@@ -128,7 +135,7 @@ export function RetrospectiveButton({ profile, stats, badges }: RetrospectiveBut
             </TabsTrigger>
           </TabsList>
 
-          {["weekly", "monthly", "annual"].map((period) => {
+          {["weekly", "monthly", "annual"].map((period: string) => {
             const data = period === "weekly" ? weekly : period === "monthly" ? monthly : annual
             return (
               <TabsContent key={period} value={period} className="space-y-4">

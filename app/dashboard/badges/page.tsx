@@ -19,7 +19,7 @@ export default async function BadgesPage() {
 
   const { data: userBadges } = await supabase.from("user_badges").select("*, badge:badge_id(*)").eq("user_id", user.id)
 
-  const earnedBadgeIds = new Set(userBadges?.map((ub) => ub.badge_id) || [])
+  const earnedBadgeIds = new Set(userBadges?.map((ub: any) => ub.badge_id) || [])
 
   return (
     <div className="min-h-screen bg-background">

@@ -123,7 +123,7 @@ export default async function CommunityPage() {
                   <p className="font-mono text-sm whitespace-pre-wrap">{post.content}</p>
                   {post.media_urls && post.media_urls.length > 0 && (
                     <div className="mt-4 grid grid-cols-2 gap-2">
-                      {post.media_urls.map((url: string, idx) => (
+                      {post.media_urls.map((url: string, idx: number) => (
                         <img
                           key={idx}
                           src={url || "/placeholder.svg"}

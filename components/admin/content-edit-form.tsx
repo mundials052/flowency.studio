@@ -129,7 +129,7 @@ export function ContentEditForm({ content, accents }: { content: any; accents: a
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  {accents.map((accent) => (
+                  {accents.map((accent: any) => (
                     <SelectItem key={accent.id} value={accent.id}>
                       {accent.flag_emoji} {accent.name}
                     </SelectItem>

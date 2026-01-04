@@ -66,7 +66,7 @@ export function DashboardNav({ profile }: DashboardNavProps) {
   const initials =
     profile.full_name
       ?.split(" ")
-      .map((n) => n[0])
+      .map((n: string) => n[0])
       .join("")
       .toUpperCase() || profile.email[0].toUpperCase()
 
@@ -86,7 +86,7 @@ export function DashboardNav({ profile }: DashboardNavProps) {
           </Link>
 
           <div className="hidden items-center gap-1 md:flex">
-            {navItems.map((item) => {
+            {navItems.map((item: typeof navItems[0]) => {
               const Icon = item.icon
               const isActive = pathname === item.href
               return (

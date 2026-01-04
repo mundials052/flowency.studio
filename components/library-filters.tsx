@@ -91,7 +91,7 @@ export function LibraryFilters({
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="all">Todos os idiomas</SelectItem>
-              {languages.map((lang) => (
+              {languages.map((lang: string) => (
                 <SelectItem key={lang} value={lang}>
                   {lang}
                 </SelectItem>
@@ -112,7 +112,7 @@ export function LibraryFilters({
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="all">Todos os países</SelectItem>
-              {countries.map((country) => (
+              {countries.map((country: string) => (
                 <SelectItem key={country} value={country}>
                   {country}
                 </SelectItem>
@@ -142,7 +142,7 @@ export function LibraryFilters({
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="all">Todos os sotaques</SelectItem>
-              {accents.map((accent) => (
+              {accents.map((accent: any) => (
                 <SelectItem key={accent.id} value={accent.id}>
                   {accent.flag_emoji} {accent.name}
                 </SelectItem>
@@ -160,7 +160,7 @@ export function LibraryFilters({
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="all">Todos os tipos</SelectItem>
-              {contentTypes.map((type) => (
+              {contentTypes.map((type: string) => (
                 <SelectItem key={type} value={type}>
                   {type}
                 </SelectItem>
@@ -190,7 +190,7 @@ export function LibraryFilters({
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="all">Todas as categorias</SelectItem>
-              {categories.map((cat) => (
+              {categories.map((cat: string) => (
                 <SelectItem key={cat} value={cat}>
                   {cat}
                 </SelectItem>
@@ -220,7 +220,7 @@ export function LibraryFilters({
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="all">Todas as plataformas</SelectItem>
-              {platforms.map((platform) => (
+              {platforms.map((platform: any) => (
                 <SelectItem key={platform.id} value={platform.id}>
                   {platform.name}
                 </SelectItem>
