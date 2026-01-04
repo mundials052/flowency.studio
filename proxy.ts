@@ -2,18 +2,19 @@ import { updateSession } from "@/lib/supabase/proxy"
 import type { NextRequest } from "next/server"
 
 export async function proxy(request: NextRequest) {
-  // Verifica se a URL é um perfil com @ e a mantém intacta
-  const url = request.nextUrl.clone();
-  const path = url.pathname;
-  
-  // Se for uma URL de perfil no formato /profile/@username, permite que continue
-  if (path.startsWith('/profile/@')) {
-    // Não faz alterações, permite que continue normalmente
-  }
-  
+  // Atualiza a sessão do Supabase
   return await updateSession(request)
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|.*\.(?:svg|png|jpg|jpeg|gif|webp)$).*)"],
+  matcher: [
+    /*
+     * Match all request paths except for the ones starting with:
+     * - _next/static (static files)
+     * - _next/image (image optimization files)
+     * - favicon.ico (favicon file)
+     * - static images
+     */
+    '/((?!_next/static|_next/image|favicon.ico|.*\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
+  ],
 }
