@@ -24,7 +24,7 @@ DROP CONSTRAINT IF EXISTS profiles_subscription_tier_check;
 -- Adicionar nova constraint com os valores corretos
 ALTER TABLE public.profiles
 ADD CONSTRAINT profiles_subscription_tier_check 
-CHECK (subscription_tier IN ('basic', 'accentia', 'master'));
+CHECK (subscription_tier IN ('free', 'basic', 'accentia', 'master'));
 
 -- Atualizar as políticas RLS que referenciam os tiers antigos
 DROP POLICY IF EXISTS "Users can view free content or premium if subscribed" ON public.content;

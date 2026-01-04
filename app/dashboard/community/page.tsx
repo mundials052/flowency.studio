@@ -60,6 +60,7 @@ export default async function CommunityPage() {
   const getTierBadge = (tier: string) => {
     if (tier === "master") return { label: "Master", color: "bg-purple-500" }
     if (tier === "accentia") return { label: "Accentia", color: "bg-blue-500" }
+    if (tier === "basic") return { label: "Basic", color: "bg-gray-500" }
     return null
   }
 

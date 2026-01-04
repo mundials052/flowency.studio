@@ -54,6 +54,6 @@ export const ROLE_BADGES = {
 export const TIER_BADGES = {
   free: { label: "Free", color: "bg-gray-500/10 text-gray-500" },
   basic: { label: "Basic", color: "bg-green-500/10 text-green-500" },
-  premium: { label: "Premium", color: "bg-primary/10 text-primary" },
-  unlimited: { label: "Unlimited", color: "bg-accent/10 text-accent" },
+  accentia: { label: "Accentia", color: "bg-primary/10 text-primary" },
+  master: { label: "Master", color: "bg-accent/10 text-accent" },
 }

@@ -9,7 +9,7 @@ export interface Profile {
   bio: string | null
   custom_location: string | null
   role: "student" | "admin" | "head_admin"
-  subscription_tier: "basic" | "accentia" | "master"
+  subscription_tier: "basic" | "accentia" | "master" | "free"
   subscription_status: "active" | "inactive" | "canceled" | "past_due"
   stripe_customer_id: string | null
   stripe_subscription_id: string | null
