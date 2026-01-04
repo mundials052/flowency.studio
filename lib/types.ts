@@ -19,6 +19,8 @@ export interface Profile {
   other_social_url: string | null
   other_social_icon_url: string | null
   profile_header_url: string | null
+  profile_link: string | null
+  profile_link_icon: string | null
   followers_count: number | null
   following_count: number | null
   username: string | null
