@@ -1,10 +1,36 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  experimental: {
-    serverActions: true,
-  },
   images: {
-    domains: ['flowency.s3.sa-east-1.amazonaws.com', 'lh3.googleusercontent.com', 'avatars.githubusercontent.com', 'cdn.discordapp.com', 'graph.facebook.com', 'flowency.studio.app', 'flowencystudio.netlify.app'],
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'flowency.s3.sa-east-1.amazonaws.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'lh3.googleusercontent.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'avatars.githubusercontent.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'cdn.discordapp.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'graph.facebook.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'flowency.studio.app',
+      },
+      {
+        protocol: 'https',
+        hostname: 'flowencystudio.netlify.app',
+      },
+    ],
   },
   // Configuração para lidar com rotas dinâmicas em hospedagem estática
   trailingSlash: false,

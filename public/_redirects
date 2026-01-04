@@ -1,7 +1,7 @@
 # Arquivo de redirecionamentos do Netlify
 
-# Rota para perfis de usuário com @
-/profile/@* /index.html 200
+# Rota para perfis de usuário com @ - permite que o Next.js trate a rota dinamicamente
+/profile/@:username /index.html 200!
 
-# Redirecionamentos gerais para rotas dinâmicas
+# Redirecionamentos gerais para rotas dinâmicas - importante para SPA
 /* /index.html 200
