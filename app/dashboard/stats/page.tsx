@@ -18,12 +18,12 @@ export default async function StatsPage() {
 
   const { data: stats } = await supabase.from("user_stats").select("*").eq("user_id", user.id).single<UserStats>()
 
-  const { data: progressCount } = await supabase
+  const { count: progressCount } = await supabase
     .from("user_progress")
     .select("*", { count: "exact", head: true })
     .eq("user_id", user.id)
 
-  const { data: badgesCount } = await supabase
+  const { count: badgesCount } = await supabase
     .from("user_badges")
     .select("*", { count: "exact", head: true })
     .eq("user_id", user.id)
