@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation"
 import { LayoutDashboard, FileText, Globe, Award, Users, Settings, ArrowLeft } from "lucide-react"
 import { useState, useEffect } from "react"
 import { createClient } from "@/lib/supabase/client"
+import type { SiteSetting } from "@/lib/types"
 
 export function AdminNav() {
   const pathname = usePathname()

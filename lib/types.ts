@@ -219,3 +219,12 @@ export interface ContentReport {
   created_at: string
   updated_at: string
 }
+
+export interface SiteSetting {
+  id: string
+  setting_key: string
+  setting_value: string | null
+  description: string | null
+  created_at: string
+  updated_at: string
+}
