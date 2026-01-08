@@ -50,8 +50,8 @@ export default async function PublicProfilePage({ params }: { params: { username
 
   // Fetch platforms
   const { data: platforms } = await supabase.from("platforms").select("*").returns<Platform[]>()
-  const userPlatforms: Platform[] = viewedProfile?.preferred_platforms
-    ? platforms?.filter((p) => viewedProfile.preferred_platforms?.includes(p.id))
+  const userPlatforms: Platform[] = viewedProfile?.preferred_platforms && platforms
+    ? platforms.filter((p) => viewedProfile.preferred_platforms?.includes(p.id))
     : []
 
   const calculateLevelProgress = (xp: number) => {
