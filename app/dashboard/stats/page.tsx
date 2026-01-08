@@ -58,13 +58,13 @@ export default async function StatsPage() {
     },
     {
       title: "Badges Conquistadas",
-      value: badgesCount?.count || 0,
+      value: badgesCount ?? 0,
       description: "Conquistas desbloqueadas",
       icon: Trophy,
     },
     {
       title: "Conteúdos Iniciados",
-      value: progressCount?.count || 0,
+      value: progressCount ?? 0,
       description: "Total de materiais acessados",
       icon: Target,
     },
