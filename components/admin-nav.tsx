@@ -20,7 +20,7 @@ export function AdminNav() {
       
       if (data) {
         const settingsMap: Record<string, string> = {}
-        data.forEach(setting => {
+        data.forEach((setting: SiteSetting) => {
           settingsMap[setting.setting_key] = setting.setting_value || ''
         })
         
